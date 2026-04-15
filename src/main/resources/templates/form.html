@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Input Data | Praktikum 6</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8f9fa; padding: 40px; }
+        .form-container { max-width: 450px; margin: auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h2 { margin-top: 0; font-size: 1.25rem; margin-bottom: 24px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: #444; }
+        input[type="text"] { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .radio-box { display: flex; gap: 20px; margin-bottom: 24px; padding: 12px; border: 1px solid #f1f1f1; border-radius: 8px; }
+        button { width: 100%; padding: 14px; background: #1a1a1a; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #333; }
+        .back-link { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #666; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Input Data Mahasiswa</h2>
+    <form th:action="@{/save}" th:object="${user}" method="post">
+        <label>Nama Lengkap</label>
+        <input type="text" th:field="*{nama}" placeholder="Contoh: Ardian Mulya" required>
+
+        <label>NIM</label>
+        <input type="text" th:field="*{nim}" placeholder="Contoh: 20210140019" required>
+
+        <label>Jenis Kelamin</label>
+        <div class="radio-box">
+            <label style="font-weight: 400; margin: 0;"><input type="radio" th:field="*{jenisKelamin}" value="Laki-laki" required> Laki-laki</label>
+            <label style="font-weight: 400; margin: 0;"><input type="radio" th:field="*{jenisKelamin}" value="Perempuan"> Perempuan</label>
+        </div>
+
+        <button type="submit">Submit Data</button>
+    </form>
+    <a th:href="@{/home}" class="back-link">← Cancel and return</a>
+</div>
+</body>
+</html>
