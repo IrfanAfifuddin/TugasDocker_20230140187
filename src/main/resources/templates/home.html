@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard | Data Mahasiswa</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8f9fa; margin: 0; padding: 40px; color: #333; }
+        .wrapper { max-width: 1000px; margin: auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { font-size: 1.25rem; margin: 0; color: #1a1a1a; }
+        .btn { text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-outline { border: 1px solid #ddd; color: #666; }
+        .btn:hover { opacity: 0.85; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 16px; background: #f8f9fa; color: #666; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        td { padding: 16px; border-bottom: 1px solid #f1f1f1; font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        .empty-state { text-align: center; padding: 40px; color: #999; font-style: italic; }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <h1>Dashboard</h1>
+        <div style="gap: 12px; display: flex;">
+            <a th:href="@{/form}" class="btn btn-primary">+ Add Student</a>
+            <a th:href="@{/}" class="btn btn-outline">Logout</a>
+        </div>
+    </div>
+
+    <h2 style="font-size: 1.1rem; margin-bottom: 20px;">Data Mahasiswa</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama Lengkap</th>
+            <th>NIM</th>
+            <th>Gender</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(dataMahasiswa)}">
+            <td colspan="4" class="empty-state">Belum ada data mahasiswa yang tersimpan secara temporary[cite: 74].</td>
+        </tr>
+        <tr th:each="mhs, stat : ${dataMahasiswa}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${mhs.nama}" style="font-weight: 500;"></td>
+            <td th:text="${mhs.nim}"></td>
+            <td th:text="${mhs.jenisKelamin}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
