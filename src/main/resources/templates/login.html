@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login | Praktikum 6</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); width: 100%; max-width: 360px; }
+        h2 { margin-top: 0; color: #1a1a1a; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; transition: border 0.3s; }
+        input:focus { border-color: #4a90e2; outline: none; }
+        button { width: 100%; padding: 12px; background: #1a1a1a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+        button:hover { background: #333; }
+        .error-msg { background: #ffebee; color: #c62828; padding: 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <h2>Sign In</h2>
+    <div th:if="${error}" class="error-msg" th:text="${error}"></div>
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password (NIM)" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
